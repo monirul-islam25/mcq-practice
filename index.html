@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ভর্তি প্রস্তুতি — MCQ ও ভুলের খাতা</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;600;700&family=Noto+Naskh+Arabic:wght@400;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:,">
+<script>const warn_=console.warn;console.warn=(...a)=>{if(!String(a[0]).includes('cdn.tailwindcss.com'))warn_.apply(console,a)}</script>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<style>
+:root{--bg:#f3f6f5;--card:#fff;--ink:#14213d;--mute:#5d6b7e;--line:#d8e0e0;--pri:#0b6e69;--red:#c92a45;--green:#18794e}
+.dark{--bg:#0f1720;--card:#19242f;--ink:#e8eef2;--mute:#9aabb9;--line:#30404e;--pri:#2aa79d;--red:#ff6b81;--green:#4cc38a;color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font-family:Inter,'Hind Siliguri','Noto Naskh Arabic',sans-serif;padding-bottom:calc(110px + env(safe-area-inset-bottom))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.btn{border:1px solid var(--line);border-radius:10px;padding:9px 14px;font-weight:600;background:var(--card)}
+.pri{background:var(--pri);border-color:var(--pri);color:#fff}.red{color:var(--red)}.mute{color:var(--mute);font-size:.85rem}
+input,select,textarea{width:100%;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:16px}
+input[type=checkbox]{width:auto}
+.opt{display:flex;gap:10px;align-items:center;width:100%;text-align:left;border:1px solid var(--line);border-radius:10px;padding:10px;margin-top:8px}
+.opt b{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--mute);display:grid;place-items:center;font-size:.85rem}
+.opt.sel b{background:var(--ink);border-color:var(--ink);color:var(--card)}
+.opt.ok{border-color:var(--green)}.opt.ok b{background:var(--green);border-color:var(--green);color:#fff}
+.opt.no{border-color:var(--red)}.opt.no b{background:var(--red);border-color:var(--red);color:#fff}
+.opt span{flex:1}[dir=rtl]{font-family:'Noto Naskh Arabic',serif;font-size:1.15em;line-height:2;text-align:right}
+.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--pri)}
+nav button{flex:1;padding:8px 0;font-size:.75rem;color:var(--mute)}nav button.on{color:var(--pri);font-weight:700}nav svg{margin:auto}
+.ic{display:inline-block;flex:none;width:1.15em;height:1.15em;vertical-align:-.2em}
+</style>
+</head>
+<body>
+<header class="max-w-2xl mx-auto flex justify-between items-center p-4">
+<h1 class="text-xl font-bold">ভর্তি প্রস্তুতি</h1>
+<button id="thm" class="btn !p-2 text-xl" onclick="DB.dark=!DB.dark;save();theme()"></button>
+</header>
+<main id="app" class="max-w-2xl mx-auto px-4"></main>
+<nav id="nav" class="fixed bottom-0 inset-x-0 flex" style="background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)"></nav>
+<div id="modal" class="fixed inset-0 z-20 hidden overflow-auto p-4" style="background:#0009"></div>
+<script>
+const KEY='mcqBank.v1',$=id=>document.getElementById(id),L=['ক','খ','গ','ঘ'];
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
+const T=s=>{const a=(String(s).match(/[\u0621-\u065F]/g)||[]).length,o=(String(s).match(/[A-Za-z\u0980-\u09FF]/g)||[]).length;return `<span dir="${a>o?'rtl':'auto'}" class="block whitespace-pre-line">${esc(s)}</span>`};
+
+function seed(){
+const d={subjects:[],qs:[],by:{},dark:false,quiz:null};
+const data={'বাংলা':{'সাহিত্য':[['‘গীতাঞ্জলি’ কার লেখা?','রবীন্দ্রনাথ ঠাকুর','কাজী নজরুল ইসলাম','জীবনানন্দ দাশ','জসীমউদ্‌দীন',0],['‘বিষাদ-সিন্ধু’র রচয়িতা কে?','বঙ্কিমচন্দ্র','মীর মশাররফ হোসেন','শরৎচন্দ্র','ফররুখ আহমদ',1]],'ব্যাকরণ':[['‘সূর্য’-এর সমার্থক কোনটি?','শশী','সলিল','দিবাকর','অবনি',2],['‘বিদ্যালয়’-এর সন্ধিবিচ্ছেদ কোনটি?','বিদ্যা + আলয়','বিদ্য + আলয়','বিদ্যা + লয়','বিদ + আলয়',0]],'বিরচন':[['‘অমাবস্যার চাঁদ’ অর্থ কী?','সুন্দর বস্তু','দুর্লভ বস্তু','অন্ধকার','অশুভ লক্ষণ',1],['‘যা পূর্বে দেখা যায়নি’ এক কথায়—','অদৃশ্য','অভূতপূর্ব','অদৃষ্টপূর্ব','অপূর্ব',2]]},
+'ইংরেজি':{'Vocabulary':[['Synonym of "Abundant"?','Scarce','Plentiful','Tiny','Rare',1],['Antonym of "Ancient"?','Old','Antique','Modern','Past',2]],'Grammar':[['He ___ to school every day.','go','goes','going','gone',1],['She is good ___ math.','in','on','at','for',2]],'Literature':[['Who wrote "Hamlet"?','Shakespeare','Milton','Keats','Shelley',0],['"Paradise Lost" was written by—','Byron','Milton','Eliot','Yeats',1]]},
+'সাধারণ জ্ঞান':{'বাংলাদেশ বিষয়াবলি':[['বাংলাদেশের স্বাধীনতা দিবস কবে?','২১ ফেব্রুয়ারি','১৬ ডিসেম্বর','২৬ মার্চ','১৭ এপ্রিল',2]],'আন্তর্জাতিক বিষয়াবলি':[['জাতিসংঘের সদর দপ্তর কোথায়?','নিউইয়র্ক','জেনেভা','প্যারিস','লন্ডন',0]]},
+'আরবি':{'ব্যাকরণ (নাহু-সরফ)':[['আরবিতে كَلِمَة কত প্রকার?','দুই','তিন','চার','পাঁচ',1]],'সাহিত্য ও অনুবাদ':[['هٰذَا كِتَابٌ — অর্থ কী?','এটি একটি কলম','ওটি একটি বই','এটি একটি বই','এটি একটি ঘর',2]]}};
+for(const s in data)for(const t in data[s])for(const r of data[s][t]){const [sid,tid]=cat(d,s,t);d.qs.push(mk(sid,tid,r[0],r.slice(1,5),r[5],''))}
+return d}
+function cat(d,s,t){let S=d.subjects.find(x=>x.name===s);if(!S)d.subjects.push(S={id:uid(),name:s,topics:[]});let P=S.topics.find(x=>x.name===t);if(!P)S.topics.push(P={id:uid(),name:t});return[S.id,P.id]}
+function mk(s,t,q,o,a,e){return{id:uid(),s,t,q,o,a,e,flag:false,bank:false,wrong:0,last:'',streak:0,att:0,cor:0}}
+
+let DB;try{DB=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!DB||!Array.isArray(DB.qs))DB=seed();
+let view='home',F={s:'',t:'',n:'10',sh:true,mode:'instant',tm:'none',sec:45,neg:true},B={s:'',t:'',flag:false},M={tab:'add',k:'',s:'',t:'',flag:false,lim:30},how='text',parsed=[];
+function save(){try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){alert('সেভ করা যায়নি। ব্রাউজারের স্টোরেজ পূর্ণ বা বন্ধ। এখনই ব্যাকআপ নিন।')}}
+const svg=p=>`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const SUN=svg('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/>'),MOON=svg('<path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/>');
+const WARN=svg('<path d="M12 3L2 21h20zM12 10v5M12 18h.01"/>'),FLAG=svg('<path d="M5 22V4M5 4h13l-3 4.5 3 4.5H5"/>');
+function theme(){document.documentElement.classList.toggle('dark',DB.dark);const b=$('thm'),n=DB.dark?'লাইট মোড চালু করুন':'ডার্ক মোড চালু করুন';b.innerHTML=DB.dark?SUN:MOON;b.title=n;b.setAttribute('aria-label',n)}
+const get=id=>DB.qs.find(q=>q.id===id);
+const match=(q,f)=>(!f.s||q.s===f.s)&&(!f.t||q.t===f.t);
+const names=q=>{const s=DB.subjects.find(x=>x.id===q.s),t=s?.topics.find(x=>x.id===q.t);return esc((s?.name||'')+' › '+(t?.name||''))};
+const opts=(list,v,first)=>(first?`<option value="">${first}</option>`:'')+list.map(x=>`<option value="${x.id??x[0]}" ${(x.id??x[0])==v?'selected':''}>${esc(x.name??x[1])}</option>`).join('');
+const picker=(o,n,all)=>{const S=DB.subjects.find(x=>x.id===DB_(n).s);return `<div class="grid grid-cols-2 gap-2 mb-2"><select aria-label="বিষয়" onchange="setF('${n}','s',this.value)">${opts(DB.subjects,o.s,all&&'সব বিষয়')}</select><select aria-label="টপিক" onchange="setF('${n}','t',this.value)">${opts(S?.topics||[],o.t,all&&'সব টপিক')}</select></div>`};
+let A={s:'',t:''};
+const DB_=n=>({F,B,M,A})[n];
+function fixA(){let s=DB.subjects.find(x=>x.id===A.s)||DB.subjects[0];A.s=s?.id||'';if(!s?.topics.some(t=>t.id===A.t))A.t=s?.topics[0]?.id||''}
+function setF(n,k,v){const o=DB_(n);o[k]=v;if(k==='s')o.t='';if(n==='A'){fixA();document.querySelector('#pick').innerHTML=picker(A,'A')}else render()}
+
+function go(v){view=v;render();scrollTo(0,0)}
+function render(){
+const icons={home:['হোম','M3 11l9-8 9 8v10H3z'],quiz:['কুইজ','M9 11l3 3 8-8M20 12v8H4V4h11'],bank:['ভুলের খাতা','M5 3h14v18H5zM9 3v18'],manage:['প্রশ্ন','M12 4v16M4 12h16']};
+$('nav').innerHTML=Object.entries(icons).map(([k,[n,p]])=>`<button class="${view===k?'on':''}" onclick="go('${k}')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="${p}"/></svg>${n}</button>`).join('');
+$('app').innerHTML=({home,quiz,bank,manage})[view]()}
+
+function home(){
+let a=0,c=0;Object.values(DB.by).forEach(x=>{a+=x[0];c+=x[1]});
+const stat=(n,v,cl='',ic='')=>`<div class="card !mb-0"><div class="mute">${n}</div><div class="text-3xl font-bold flex items-center gap-2 ${cl}">${ic}<span>${bn(v)}</span></div></div>`;
+return `<div class="grid grid-cols-2 gap-3 mb-3">${stat('মোট প্রশ্ন',DB.qs.length)}${stat('প্র্যাকটিস হয়েছে',a)}${stat('সঠিকতার হার',(a?Math.round(c*100/a):0)+'%')}${stat('ভুলের সংখ্যা',DB.qs.filter(q=>q.bank).length+' টি','red',WARN)}</div>
+${DB.quiz&&!DB.quiz.done?`<button class="btn w-full mb-2" onclick="go('quiz')">চলমান কুইজে ফিরুন</button>`:''}
+<button class="btn pri w-full mb-2" onclick="if(!DB.quiz||DB.quiz.done||confirm('চলমান কুইজ বাদ দেবেন?')){DB.quiz=null;save();go('quiz')}">নতুন কুইজ শুরু করুন</button>
+<button class="btn red w-full mb-3" onclick="go('bank')">ভুলগুলো চর্চা করুন (Mistake Bank)</button>
+<div class="card"><h2 class="font-bold mb-2">বিষয়ভিত্তিক সঠিকতা</h2>${DB.subjects.map(s=>{const[x,y]=DB.by[s.id]||[0,0],p=x?Math.round(y*100/x):0;return `<div class="mb-3"><div class="flex justify-between"><span>${esc(s.name)}</span><span class="mute">${x?bn(p)+'%':'এখনো চর্চা হয়নি'}</span></div><div class="bar"><i style="width:${p}%"></i></div></div>`}).join('')}</div>`}
+
+/* grading + mistake bank */
+function record(q,c){
+const snap={w:q.wrong,l:q.last,k:q.streak,b:q.bank,ok:c===q.a};
+const st=DB.by[q.s]||(DB.by[q.s]=[0,0]);st[0]++;q.att++;
+if(snap.ok){st[1]++;q.cor++;if(q.bank&&++q.streak>=2){q.bank=false;q.streak=0}}
+else{q.bank=true;q.wrong++;q.streak=0;q.last=new Date().toISOString()}
+return snap}
+function regrade(q,c,p){
+const st=DB.by[q.s];if(st){st[0]--;if(p.ok)st[1]--}q.att--;if(p.ok)q.cor--;
+Object.assign(q,{wrong:p.w,last:p.l,streak:p.k,bank:p.b});return record(q,c)}
+
+function start(ids,cfg){
+if(!ids.length)return alert('এই ফিল্টারে কোনো প্রশ্ন নেই।');
+if(cfg.sh)for(let i=ids.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[ids[i],ids[j]]=[ids[j],ids[i]]}
+if(cfg.n!=='all')ids=ids.slice(0,+cfg.n);
+const sec=Math.max(5,+cfg.sec||45);
+DB.quiz={ids,i:0,ans:{},g:{},left:{},mode:cfg.mode,neg:cfg.neg,tm:cfg.tm,sec,all:sec*ids.length,done:false};save();go('quiz')}
+function startQuiz(){start(DB.qs.filter(q=>match(q,F)).map(q=>q.id),F)}
+function startBank(){start(DB.qs.filter(q=>q.bank&&match(q,B)).map(q=>q.id),{sh:true,n:'all',mode:'instant',tm:'none',neg:false})}
+
+const tools=q=>`<span class="flex-none"><button class="btn !p-2" onclick="edit('${q.id}')" aria-label="এডিট" title="এডিট">✏️</button> <button class="btn !p-2" style="${q.flag?'background:#f5b84155;border-color:#d98c00':''}" onclick="flag('${q.id}')" aria-label="ভুল চিহ্নিত" title="ভুল চিহ্নিত">${FLAG}</button></span>`;
+const head=(q,n)=>`<div class="flex justify-between gap-2"><div class="mute">${n?'প্রশ্ন '+bn(n)+', ':''}${names(q)}</div>${tools(q)}</div><div class="font-semibold text-lg mt-2">${T(q.q)}</div>`;
+function options(q,sel,show,click){return q.o.map((o,i)=>`<button class="opt ${show&&i===q.a?'ok':show&&i===sel?'no':i===sel?'sel':''}" ${click?`onclick="pick(${i})"`:'disabled'}><b>${L[i]}</b><span>${T(o)}</span></button>`).join('')}
+const expl=q=>q.e?`<div class="mt-3 mute"><b>ব্যাখ্যা:</b>${T(q.e)}</div>`:'';
+
+function quiz(){
+const Q=DB.quiz;
+if(!Q){const sel=(k,list,label)=>`<label class="mute">${label}<select class="mb-2" onchange="F.${k}=this.value">${opts(list,F[k])}</select></label>`;
+return `<div class="card"><h2 class="font-bold text-lg mb-3">কুইজ সাজান</h2>${picker(F,'F',true)}
+${sel('n',[['10','১০টি'],['20','২০টি'],['50','৫০টি'],['all','সব']],'প্রশ্ন সংখ্যা')}
+${sel('mode',[['instant','তাৎক্ষণিক উত্তর'],['exam','পরীক্ষা মোড (শেষে ফলাফল)']],'মোড')}
+${sel('tm',[['none','টাইমার ছাড়া'],['q','প্রতি প্রশ্নে'],['all','পুরো পরীক্ষায়']],'টাইমার')}
+<label class="mute">প্রশ্নপ্রতি সেকেন্ড<input type="text" inputmode="numeric" class="mb-3" value="${bn(F.sec)}" onchange="F.sec=Math.max(5,+this.value.replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d))||45);this.value=bn(F.sec)"></label>
+<label class="block"><input type="checkbox" ${F.sh?'checked':''} onchange="F.sh=this.checked"> প্রশ্ন এলোমেলো করুন</label>
+<label class="block mb-3"><input type="checkbox" ${F.neg?'checked':''} onchange="F.neg=this.checked"> নেগেটিভ মার্কিং (ভুলে −০.২৫)</label>
+<button class="btn pri w-full" onclick="startQuiz()">কুইজ শুরু করুন</button></div>`}
+Q.ids=Q.ids.filter(get);
+if(!Q.ids.length){DB.quiz=null;return quiz()}
+if(Q.done)return result(Q);
+Q.i=Math.min(Q.i,Q.ids.length-1);
+const q=get(Q.ids[Q.i]),a=Q.ans[q.id],show=Q.mode==='instant'&&a!==undefined,locked=show||a===-1;
+return `<div class="flex justify-between mb-2"><span class="mute">${bn(Q.i+1)} / ${bn(Q.ids.length)}</span><b id="clock">${clock()}</b></div>
+<div class="card">${head(q)}${options(q,a,show,!locked)}${show?`<p class="mt-3 font-bold" style="color:var(--${a===q.a?'green':'red'})">${a===q.a?'সঠিক হয়েছে':a===-1?'সময় শেষ':'ভুল হয়েছে'}</p>`+expl(q):a===-1?'<p class="mt-3 red">এই প্রশ্নের সময় শেষ</p>':''}</div>
+<div class="flex gap-2"><button class="btn flex-1" onclick="move(-1)" ${Q.i?'':'disabled'}>আগের</button>${Q.i<Q.ids.length-1?'<button class="btn pri flex-1" onclick="move(1)">পরের</button>':'<button class="btn pri flex-1" onclick="finish()">শেষ করুন</button>'}</div>
+<button class="btn w-full mt-2 red" onclick="finish()">কুইজ জমা দিন</button>`}
+function pick(i){const Q=DB.quiz,q=get(Q.ids[Q.i]);Q.ans[q.id]=i;if(Q.mode==='instant')Q.g[q.id]=record(q,i);save();render()}
+function move(d){DB.quiz.i+=d;save();render()}
+function finish(){const Q=DB.quiz;if(Q.mode==='exam')Q.ids.forEach(id=>{const c=Q.ans[id];if(c>=0&&!Q.g[id])Q.g[id]=record(get(id),c)});Q.done=true;save();go('quiz')}
+function result(Q){
+let c=0,w=0;const list=Q.ids.map(get);list.forEach(q=>{const a=Q.ans[q.id];if(a>=0)a===q.a?c++:w++});
+return `<div class="card text-center"><div class="mute">আপনার স্কোর</div><div class="text-4xl font-bold">${bn(c-(Q.neg?w*.25:0))} / ${bn(list.length)}</div><p>সঠিক ${bn(c)}, ভুল ${bn(w)}, বাদ ${bn(list.length-c-w)}</p><button class="btn pri mt-3" onclick="DB.quiz=null;save();render()">নতুন কুইজ</button></div>`+list.map((q,i)=>`<div class="card">${head(q,i+1)}${options(q,Q.ans[q.id],true)}${expl(q)}</div>`).join('')}
+function clock(){const Q=DB.quiz;if(Q.tm==='none')return'';const v=Q.tm==='all'?Q.all:(Q.left[Q.ids[Q.i]]??Q.sec);return bn(Math.floor(v/60))+':'+bn(String(v%60).padStart(2,'0'))}
+setInterval(()=>{
+const Q=DB.quiz;if(!Q||Q.done||Q.tm==='none'||view!=='quiz'||document.hidden||!$('modal').classList.contains('hidden'))return;
+if(Q.tm==='all'){if(--Q.all<=0){Q.all=0;return finish()}}
+else{const id=Q.ids[Q.i];if(Q.ans[id]!==undefined)return;Q.left[id]=(Q.left[id]??Q.sec)-1;
+if(Q.left[id]<=0){Q.left[id]=0;Q.ans[id]=-1;if(Q.mode==='exam'&&Q.i<Q.ids.length-1)Q.i++;save();return render()}}
+save();if($('clock'))$('clock').textContent=clock()},1000);
+
+function bank(){
+const list=DB.qs.filter(q=>(B.flag?q.flag:q.bank)&&match(q,B)).sort((x,y)=>y.wrong-x.wrong);
+return `<div class="grid grid-cols-2 gap-2 mb-3"><button class="btn ${B.flag?'':'pri'}" onclick="B.flag=false;render()">ভুলের খাতা</button><button class="btn ${B.flag?'pri':''}" onclick="B.flag=true;render()">${FLAG} ফ্ল্যাগ করা প্রশ্ন</button></div>${picker(B,'B',true)}
+${B.flag?'':'<button class="btn pri w-full mb-2" onclick="startBank()">ভুলগুলো চর্চা করুন</button><p class="mute mb-3">পরপর ২ বার সঠিক উত্তর দিলে প্রশ্নটি খাতা থেকে সরে যাবে।</p>'}
+${list.map(q=>`<div class="card">${head(q)}<details class="mt-2"><summary class="mute">উত্তর দেখুন</summary>${options(q,null,true)}${expl(q)}</details>${q.bank?`<p class="mute my-2">ভুল ${bn(q.wrong)} বার, সর্বশেষ ${new Date(q.last).toLocaleDateString('bn-BD')}, টানা সঠিক ${bn(q.streak)}/২</p>`:''}<button class="btn mt-2" onclick="${B.flag?`flag('${q.id}')">ঠিক আছে, ফ্ল্যাগ সরান`:`drop('${q.id}')">আয়ত্ত হয়েছে / রিমুভ`}</button></div>`).join('')||`<p class="card mute">এখানে কোনো প্রশ্ন নেই। কুইজ দিলে ভুল উত্তরগুলো এখানে জমা হবে, আর ${FLAG} চাপলে ফ্ল্যাগ তালিকায় আসবে।</p>`}`}
+function drop(id){const q=get(id);q.bank=false;q.streak=0;save();render()}
+function flag(id){const q=get(id);q.flag=!q.flag;save();render()}
+
+/* edit and add form */
+function form(q){return `${[0,1,2,3].map(i=>`<input class="mb-2" id="f${i}" dir="auto" placeholder="অপশন ${L[i]}" value="${esc(q?.o[i])}">`).join('')}
+<label class="mute">সঠিক উত্তর<select id="fa" class="mb-2">${opts(L.map((l,i)=>[i,l]),q?.a??0)}</select></label><textarea id="fe" dir="auto" class="mb-2" placeholder="ব্যাখ্যা (ঐচ্ছিক)">${esc(q?.e)}</textarea>`}
+const read=p=>({q:$(p).value.trim(),o:[0,1,2,3].map(i=>$('f'+i).value.trim()),a:+$('fa').value,e:$('fe').value.trim()});
+const close_=()=>{$('modal').classList.add('hidden');$('modal').innerHTML=''};
+function edit(id){const q=get(id);
+$('modal').innerHTML=`<div class="card max-w-lg mx-auto"><h2 class="font-bold mb-2">প্রশ্ন এডিট</h2><textarea id="eq" dir="auto" rows="3" class="mb-2">${esc(q.q)}</textarea>${form(q)}<div class="flex gap-2"><button class="btn pri flex-1" onclick="update('${id}')">পরিবর্তন সেভ করুন</button><button class="btn" onclick="close_()">বাতিল</button></div></div>`;$('modal').classList.remove('hidden')}
+function update(id){const v=read('eq'),q=get(id);if(!v.q||v.o.some(x=>!x))return alert('প্রশ্ন ও চারটি অপশনই লিখুন।');
+const changed=v.a!==q.a;Object.assign(q,v);const Q=DB.quiz;if(changed&&Q?.g[id])Q.g[id]=regrade(q,Q.ans[id],Q.g[id]);save();close_();render()}
+function del(id){if(!confirm('প্রশ্নটি মুছে ফেলবেন?'))return;DB.qs=DB.qs.filter(q=>q.id!==id);save();render()}
+
+function manage(){
+const tabs=[['add','যোগ করুন'],['list','প্রশ্ন তালিকা'],['cats','বিষয়'],['backup','ব্যাকআপ']];
+let h=`<div class="grid grid-cols-4 gap-1 mb-3">${tabs.map(([k,n])=>`<button class="btn !px-1 text-sm ${M.tab===k?'pri':''}" onclick="M.tab='${k}';render()">${n}</button>`).join('')}</div>`;
+if(M.tab==='add'){fixA();h+=`<div class="grid grid-cols-3 gap-1 mb-2">${[['text','টেক্সট পেস্ট'],['json','JSON'],['one','একটি করে']].map(([k,n])=>`<button class="btn text-sm ${how===k?'pri':''}" onclick="how='${k}';parsed=[];render()">${n}</button>`).join('')}</div>`;
+if(how!=='json')h+=`<div id="pick">${picker(A,'A')}</div>`;
+if(how==='text')h+=`<pre class="card text-sm whitespace-pre-wrap">Q: ‘অগ্নি’ শব্দের সমার্থক শব্দ কোনটি?
+A) পাথর
+B) বৈশ্বানর
+C) বারি
+D) অর্ণব
+ANS: B
+EXP: বৈশ্বানর, অনল, পাবক অগ্নির সমার্থক।</pre><textarea id="raw" rows="10" dir="auto" placeholder="এখানে সব প্রশ্ন পেস্ট করুন" oninput="parsed=[];$('prev').innerHTML=''"></textarea><button class="btn w-full my-2" onclick="preview()">প্রিভিউ দেখুন</button><div id="prev"></div>`;
+if(how==='json')h+=`<p class="mute mb-2">answer: 0=ক, 1=খ, 2=গ, 3=ঘ</p><textarea id="js" rows="8" placeholder="JSON পেস্ট করুন"></textarea><input type="file" accept=".json" class="my-2" onchange="this.files[0]?.text().then(t=>$('js').value=t)"><button class="btn" onclick="sample()">নমুনা টেমপ্লেট</button> <button class="btn pri" onclick="importJSON()">ইমপোর্ট করুন</button>`;
+if(how==='one')h+=`<textarea id="nq" dir="auto" class="mb-2" placeholder="প্রশ্ন লিখুন"></textarea>${form()}<button class="btn pri w-full" onclick="addOne()">প্রশ্ন সেভ করুন</button>`}
+if(M.tab==='list')h+=`<input class="mb-2" placeholder="কীওয়ার্ড দিয়ে খুঁজুন" value="${esc(M.k)}" oninput="M.k=this.value;M.lim=30;$('list').innerHTML=rows()">${picker(M,'M',true)}<label class="block mb-2"><input type="checkbox" ${M.flag?'checked':''} onchange="M.flag=this.checked;render()"> শুধু ${FLAG} ফ্ল্যাগ করা</label><div id="list">${rows()}</div>`;
+if(M.tab==='cats')h+=DB.subjects.map(s=>`<div class="card"><div class="flex justify-between"><b>${esc(s.name)}</b><span><button class="btn !p-1" onclick="rename('${s.id}')">নাম বদল</button> <button class="btn !p-1 red" onclick="remove('${s.id}')">মুছুন</button></span></div>${s.topics.map(t=>`<div class="flex justify-between mt-2 pl-3"><span>${esc(t.name)}</span><span><button class="btn !p-1 text-sm" onclick="rename('${s.id}','${t.id}')">নাম বদল</button> <button class="btn !p-1 text-sm red" onclick="remove('${s.id}','${t.id}')">মুছুন</button></span></div>`).join('')}<button class="btn mt-3 text-sm" onclick="addCat('${s.id}')">+ নতুন টপিক</button></div>`).join('')+'<button class="btn pri w-full" onclick="addCat()">+ নতুন বিষয়</button>';
+if(M.tab==='backup')h+=`<div class="card"><p class="mb-3">সব প্রশ্ন, পরিসংখ্যান, ফ্ল্যাগ ও ভুলের খাতা একটি ফাইলে রাখুন।</p><button class="btn pri w-full mb-4" onclick="download(DB,'mcq-backup-'+new Date().toISOString().slice(0,10)+'.json')">ব্যাকআপ ডাউনলোড করুন</button><label>ব্যাকআপ থেকে ফিরিয়ে আনুন<input type="file" accept=".json" onchange="restore(this.files[0])"></label></div>`;
+return h}
+function rows(){const k=M.k.toLowerCase(),l=DB.qs.filter(q=>match(q,M)&&(!M.flag||q.flag)&&[q.q,q.e,...q.o].join(' ').toLowerCase().includes(k));
+return `<p class="mute mb-2">${bn(l.length)}টি প্রশ্ন</p>`+l.slice(0,M.lim).map(q=>`<div class="card">${head(q)}<p class="mute">উত্তর:</p>${T(q.o[q.a])}<button class="btn red mt-2" onclick="del('${q.id}')">মুছুন</button></div>`).join('')+(l.length>M.lim?`<button class="btn w-full" onclick="M.lim+=30;$('list').innerHTML=rows()">আরও দেখুন</button>`:'')}
+
+function addCat(sid){const n=prompt(sid?'নতুন টপিকের নাম':'নতুন বিষয়ের নাম')?.trim();if(!n)return;
+if(!sid)cat(DB,n,'সাধারণ');else cat(DB,DB.subjects.find(s=>s.id===sid).name,n);save();render()}
+function rename(sid,tid){const s=DB.subjects.find(x=>x.id===sid),o=tid?s.topics.find(t=>t.id===tid):s,n=prompt('নতুন নাম',o.name)?.trim();if(!n)return;if((tid?s.topics:DB.subjects).some(x=>x!==o&&x.name===n))return alert('এই নাম আগে থেকেই আছে।');o.name=n;save();render()}
+function remove(sid,tid){if(!confirm('এটি এবং এর সব প্রশ্ন মুছে যাবে। নিশ্চিত?'))return;const s=DB.subjects.find(x=>x.id===sid);
+if(tid)s.topics=s.topics.filter(t=>t.id!==tid);else{DB.subjects=DB.subjects.filter(x=>x!==s);delete DB.by[sid]}
+DB.qs=DB.qs.filter(q=>tid?q.t!==tid:q.s!==sid);F.s=F.t=B.s=B.t=M.s=M.t='';save();render()}
+
+function parse(text){
+const out=[];let c=null,f='';
+for(let line of text.split(/\r?\n/)){line=line.trim().replace(/\*\*/g,'');if(!line)continue;let m;
+if(m=line.match(/^(?:Q\s*[:.)]|প্রশ্ন\s*[:ঃ]|[0-9০-৯]+\s*[.)।])\s*(.*)/i)){if(f!=='e'&&c&&!c.o.length&&f==='q'&&!/^(Q|প্রশ্ন)/i.test(line)){c.q+='\n'+line;continue}out.push(c={q:m[1],o:[],a:-1,e:''});f='q'}
+else if(!c)continue;
+else if(m=line.match(/^(?:ANS(?:WER)?|উত্তর)\s*[:ঃ\-]\s*\(?\s*([A-Da-dকখগঘ])/i)){const x=m[1].toUpperCase();c.a='ABCD'.indexOf(x)>=0?'ABCD'.indexOf(x):L.indexOf(x);f=''}
+else if(m=line.match(/^(?:EXP(?:LANATION)?|ব্যাখ্যা)\s*[:ঃ\-]\s*(.*)/i)){c.e=m[1];f='e'}
+else if(f!=='e'&&(m=line.match(/^\(?([A-Da-dকখগঘ])\s*[).।]\s*(.*)/))){c.o.push(m[2]);f='o'}
+else if(f==='q')c.q+='\n'+line;else if(f==='o')c.o[c.o.length-1]+=' '+line;else if(f==='e')c.e+='\n'+line}
+return out}
+const valid=x=>x&&typeof x.q==='string'&&x.q&&Array.isArray(x.o)&&x.o.length===4&&x.o.every(o=>String(o).trim())&&[0,1,2,3].includes(x.a);
+function preview(){const all=parse($('raw').value);parsed=all.filter(valid);const bad=all.map((x,i)=>valid(x)?0:i+1).filter(Boolean);
+$('prev').innerHTML=`<p class="card">ঠিক আছে ${bn(parsed.length)}টি${bad.length?`<br><span class="red">সমস্যা আছে (সেভ হবে না): ${bn(bad.join(', '))} নম্বর। ৪টি অপশন ও ANS মিলিয়ে দেখুন।</span>`:''}</p>`+parsed.map((q,i)=>`<div class="card">${bn(i+1)}. ${T(q.q)}${options(q,null,true)}${expl(q)}</div>`).join('')+(parsed.length?'<button class="btn pri w-full" onclick="saveParsed()">সবগুলো সেভ করুন</button>':'')}
+function saveParsed(){if(!A.t)return alert('আগে বিষয় ও টপিক তৈরি করুন।');parsed.forEach(x=>DB.qs.push(mk(A.s,A.t,x.q,x.o,x.a,x.e)));const n=parsed.length;parsed=[];save();render();alert(bn(n)+'টি প্রশ্ন সেভ হয়েছে।')}
+function addOne(){const v=read('nq');if(!A.t||!v.q||v.o.some(x=>!x))return alert('বিষয়, টপিক, প্রশ্ন ও চারটি অপশন দিন।');DB.qs.push(mk(A.s,A.t,v.q,v.o,v.a,v.e));save();render();alert('প্রশ্ন সেভ হয়েছে।')}
+function download(data,name){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+function sample(){download([{subject:'বাংলা',topic:'ব্যাকরণ',question:'‘অগ্নি’ শব্দের সমার্থক কোনটি?',options:['পাথর','বৈশ্বানর','বারি','অর্ণব'],answer:1,explanation:'বৈশ্বানর অর্থ অগ্নি।'}],'sample.json')}
+function importJSON(){try{const l=JSON.parse($('js').value);const items=l.map(x=>({s:String(x.subject||'').trim(),t:String(x.topic||'').trim(),q:String(x.question||''),o:x.options?.map(String),a:x.answer,e:String(x.explanation||'')}));
+if(!items.length||!items.every(x=>x.s&&x.t&&valid(x)))throw 0;
+items.forEach(x=>{const[s,t]=cat(DB,x.s,x.t);DB.qs.push(mk(s,t,x.q,x.o,x.a,x.e))});save();render();alert(bn(items.length)+'টি প্রশ্ন যোগ হয়েছে।')}catch(e){alert('JSON সঠিক নয়। নমুনা টেমপ্লেটের সাথে মিলিয়ে দেখুন।')}}
+function restore(file){file?.text().then(t=>{try{const d=JSON.parse(t);if(!Array.isArray(d.subjects)||!Array.isArray(d.qs)||!d.by||!d.qs.every(q=>valid(q)&&/^\w+$/.test(q.id))||!d.subjects.every(s=>/^\w+$/.test(s.id)&&s.topics.every(p=>/^\w+$/.test(p.id))))throw 0;
+if(!confirm('বর্তমান সব ডেটা বদলে যাবে। চালিয়ে যাবেন?'))return;DB=d;DB.quiz=null;save();theme();go('home');alert('ডেটা ফিরে এসেছে।')}catch(e){alert('এটি সঠিক ব্যাকআপ ফাইল নয়।')}})}
+theme();save();render();
+</script>
+</body>
+</html>
